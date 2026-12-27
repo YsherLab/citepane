@@ -19,7 +19,9 @@
 
 ---
 
-> **Demo Preview**: *(Add your 15-second GIF here showing: drag-select passage in a PDF paper → click **Quote to Prompt** (`Alt+Q`) → citation pill with page & section appears in chat input → AI answers with exact attribution.)*
+<p align="center">
+  <img src="assets/hero-banner.jpg" width="100%" alt="CitePane — AI Side-Pane Academic Reader & Context Quoter" />
+</p>
 
 ## Why CitePane?
 
@@ -133,7 +135,7 @@ If you do heavy literature reviews, multi-paper synthesis, or thesis/grant writi
 | **7-Day Offline Free Trial + Offline Ed25519 License Key** (personal multi-device, works in air-gapped lab networks) | — | ✅ **Live in v1.1** |
 | **Zotero Citation & BibTeX Sync** + **Persistent Highlights & Obsidian Export** + **Academic Prompt Templates** *(included free for all v1.x Pro buyers)* | — | 🔜 **v1.2 Roadmap** |
 
-> **Early-Bird One-Time Buyout** (includes all v1.x updates) — open **CitePane Pro** inside the app or check the latest release notes for early-bird links!
+> **Early-Bird One-Time Buyout** (includes all v1.x updates) — check **[YsherLab Storefront](https://mbd.pub/o/YsherLab)** or open **CitePane Pro** inside the app to start your 7-day offline free trial!
 
 ---
 
