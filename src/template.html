@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CitePane</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div id="root" class="app-shell">
+    <!-- Row 1: Minimalist Immersive Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-drawer" class="icon-btn" data-i18n-title="toggleDrawer" title="Toggle Document Sidebar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <div id="file-pill" class="file-pill hidden">
+          <span id="file-badge" class="type-badge pdf">PDF</span>
+          <span id="file-name" class="file-name" title=""></span>
+          <span id="file-meta" class="file-meta"></span>
+        </div>
+        <div id="brand-title" class="brand-title">
+          <span class="brand-dots">
+            <i class="dot-pdf"></i><i class="dot-md"></i><i class="dot-word"></i><i class="dot-excel"></i>
+          </span>
+          <span data-i18n="brandName">CitePane</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-pro-badge" class="pro-pill-btn" data-i18n="proBadge" data-i18n-title="proBadgeTitle">Pro</button>
+        <button id="btn-close-current" class="icon-btn hidden" data-i18n-title="closeFile">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="more-menu-wrap">
+          <button id="btn-more-menu" class="icon-btn" data-i18n-title="moreMenuTitle" aria-haspopup="true" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </button>
+          <div id="more-menu" class="dropdown-menu hidden" role="menu">
+            <button id="menu-auto-follow" class="menu-item" type="button" role="menuitem">
+              <span class="menu-item-left"><span id="menu-live-dot" class="live-dot on"></span><span data-i18n="autoFollow">Auto-Follow</span></span>
+              <span id="menu-auto-follow-state" class="menu-item-tag">On</span>
+            </button>
+            <button id="menu-lang" class="menu-item" type="button" role="menuitem">
+              <span data-i18n="langMenuLabel">Language: English → 中文</span>
+            </button>
+            <div id="menu-file-sep" class="menu-sep hidden"></div>
+            <button id="menu-print" class="menu-item hidden" type="button" role="menuitem" data-i18n="printPdf">Print / Save as PDF</button>
+            <button id="menu-refresh" class="menu-item hidden" type="button" role="menuitem" data-i18n="refreshFile">Reload Current File</button>
+            <button id="menu-reveal" class="menu-item hidden" type="button" role="menuitem" data-i18n="revealFile">Reveal in Explorer / Finder</button>
+            <button id="menu-open-ext" class="menu-item hidden" type="button" role="menuitem" data-i18n="openExternal">Open in System App</button>
+            <div class="menu-sep"></div>
+            <button id="menu-pro" class="menu-item accent" type="button" role="menuitem" data-i18n="aboutProMenu">CitePane Pro Features</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Row 2: Slim 32px Reader Control Bar with Subtle Group Dividers -->
+    <div id="doc-subbar" class="subbar hidden">
+      <!-- PDF controls -->
+      <div id="pdf-controls" class="control-group hidden">
+        <select id="pdf-outline" class="outline-select hidden" data-i18n-title="pdfOutline"></select>
+        <div class="zoom-group">
+          <button id="btn-pdf-prev" class="icon-btn sm" data-i18n-title="pdfPrevPage">‹</button>
+          <input id="pdf-page-input" class="page-input" type="number" min="1" value="1" data-i18n-title="pdfPageInputTitle" />
+          <span id="pdf-page-total" class="page-label">/ 1</span>
+          <button id="btn-pdf-next" class="icon-btn sm" data-i18n-title="pdfNextPage">›</button>
+        </div>
+        <span class="bar-sep"></span>
+        <div class="zoom-group">
+          <button id="btn-pdf-zoom-out" class="icon-btn sm" data-i18n-title="pdfZoomOut">−</button>
+          <button id="btn-pdf-zoom-fit" class="text-btn sm" data-i18n-title="pdfFitWidth">100%</button>
+          <button id="btn-pdf-zoom-in" class="icon-btn sm" data-i18n-title="pdfZoomIn">+</button>
+        </div>
+        <button id="btn-pdf-theme" class="icon-btn sm" type="button" aria-label="Toggle PDF Dark Mode">
+          <svg id="icon-pdf-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-pdf-sun" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button id="btn-pdf-find" class="icon-btn sm" data-i18n-title="findInDoc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <span class="bar-sep"></span>
+        <button id="btn-pdf-region-clip" class="pro-hook-btn" type="button" data-i18n="pdfRegionClipPro" data-i18n-title="pdfRegionClipProTitle">Clip (Pro)</button>
+      </div>
+
+      <!-- Markdown controls -->
+      <div id="md-controls" class="control-group hidden">
+        <div class="segmented">
+          <button id="btn-md-preview" class="seg-btn active" data-i18n="mdTogglePreview">Preview</button>
+          <button id="btn-md-raw" class="seg-btn" data-i18n="mdToggleRaw">Raw</button>
+        </div>
+        <select id="md-outline" class="outline-select hidden" data-i18n-title="mdOutline"></select>
+        <span class="bar-sep"></span>
+        <span id="md-stats" class="meta-chip hidden"></span>
+        <button id="btn-md-find" class="icon-btn sm" data-i18n-title="findInDoc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+
+      <!-- Word controls (Zoom now works in BOTH Layout & Reader modes; Print moved into ... menu) -->
+      <div id="word-controls" class="control-group hidden">
+        <div class="segmented">
+          <button id="btn-word-layout" class="seg-btn active" data-i18n="wordLayout" data-i18n-title="wordLayoutTitle">Layout</button>
+          <button id="btn-word-reader" class="seg-btn" data-i18n="wordReader" data-i18n-title="wordReaderTitle">Reader</button>
+        </div>
+        <select id="word-outline" class="outline-select hidden" data-i18n-title="wordOutline"></select>
+        <span class="bar-sep"></span>
+        <div class="zoom-group">
+          <button id="btn-word-zoom-out" class="icon-btn sm" data-i18n-title="pdfZoomOut">−</button>
+          <button id="btn-word-zoom-fit" class="text-btn sm" data-i18n-title="pdfFitWidth">100%</button>
+          <button id="btn-word-zoom-in" class="icon-btn sm" data-i18n-title="pdfZoomIn">+</button>
+        </div>
+        <button id="btn-word-find" class="icon-btn sm" data-i18n-title="findInDoc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <span id="word-stats" class="meta-chip hidden"></span>
+      </div>
+
+      <!-- Excel controls -->
+      <div id="excel-controls" class="control-group hidden">
+        <div class="segmented">
+          <button id="btn-excel-styled" class="seg-btn active" data-i18n="excelStyled" data-i18n-title="excelStyledTitle">Styled</button>
+          <button id="btn-excel-plain" class="seg-btn" data-i18n="excelPlain" data-i18n-title="excelPlainTitle">Plain</button>
+        </div>
+        <div class="zoom-group">
+          <button id="btn-excel-zoom-out" class="icon-btn sm">−</button>
+          <button id="btn-excel-zoom-fit" class="text-btn sm">100%</button>
+          <button id="btn-excel-zoom-in" class="icon-btn sm">+</button>
+        </div>
+        <span class="bar-sep"></span>
+        <input id="excel-search" class="search-input" type="search" data-i18n-placeholder="excelSearchPlaceholder" placeholder="Filter rows..." />
+        <span id="excel-stats" class="meta-chip"></span>
+        <span class="bar-sep"></span>
+        <button id="btn-excel-copy" class="text-btn sm" data-i18n="excelCopyTable">Copy</button>
+        <button id="btn-excel-export" class="text-btn sm" data-i18n="excelExportCsv">CSV</button>
+      </div>
+
+      <!-- PPT controls -->
+      <div id="ppt-controls" class="control-group hidden">
+        <div class="segmented">
+          <button id="btn-ppt-list" class="seg-btn active" data-i18n="pptList">Scroll</button>
+          <button id="btn-ppt-slide" class="seg-btn" data-i18n="pptSlide">Slide</button>
+        </div>
+        <div id="ppt-pager" class="zoom-group hidden">
+          <button id="btn-ppt-prev" class="icon-btn sm">‹</button>
+          <span id="ppt-page-label" class="page-label">1 / 1</span>
+          <button id="btn-ppt-next" class="icon-btn sm">›</button>
+        </div>
+        <span class="bar-sep"></span>
+        <div class="zoom-group">
+          <button id="btn-ppt-zoom-out" class="icon-btn sm">−</button>
+          <button id="btn-ppt-zoom-fit" class="text-btn sm">100%</button>
+          <button id="btn-ppt-zoom-in" class="icon-btn sm">+</button>
+        </div>
+        <button id="btn-ppt-notes" class="text-btn sm hidden" data-i18n="pptNotes">Notes</button>
+      </div>
+    </div>
+
+    <!-- Cross-conversation update notice -->
+    <div id="foreign-notice" class="foreign-notice hidden">
+      <span id="foreign-notice-text" class="foreign-notice-text"></span>
+      <div class="foreign-notice-actions">
+        <button id="btn-foreign-switch" class="sibling-act-btn" type="button" data-i18n="foreignSwitch">Switch</button>
+        <button id="btn-foreign-dismiss" class="sibling-act-btn" type="button" data-i18n="foreignDismiss">Ignore</button>
+      </div>
+    </div>
+
+    <!-- Cross-page / In-document Find Bar (Ctrl+F) -->
+    <div id="find-bar" class="find-bar hidden">
+      <input id="find-input" class="find-input" type="search" data-i18n-placeholder="findPlaceholder" placeholder="Find across document..." autocomplete="off" />
+      <span id="find-count" class="find-count">0 / 0</span>
+      <button id="btn-find-prev" class="icon-btn sm" data-i18n-title="findPrev">↑</button>
+      <button id="btn-find-next" class="icon-btn sm" data-i18n-title="findNext">↓</button>
+      <button id="btn-find-close" class="icon-btn sm" data-i18n-title="findClose">×</button>
+    </div>
+
+    <!-- Clean Sibling quick-switch bar (tabs + compact restore icon only) -->
+    <nav id="sibling-bar" class="sibling-bar hidden">
+      <div id="sibling-tabs" class="sibling-tabs"></div>
+      <button id="btn-restore-tabs" class="icon-btn xs hidden" type="button" data-i18n-title="restoreTabsTitle" title="Restore closed tabs">↺</button>
+    </nav>
+
+    <!-- Compact wide quote tray (maximizes visible excerpt width!) -->
+    <div id="quote-tray" class="quote-tray hidden">
+      <span class="quote-mark" data-i18n-title="currentQuoteTitle" aria-hidden="true">❝</span>
+      <div id="quote-tray-list" class="quote-tray-list"></div>
+      <button id="btn-basket-pro" class="pro-hook-btn" type="button" data-i18n="addToBasketPro" data-i18n-title="addToBasketProTitle">+ Pro</button>
+    </div>
+
+    <!-- Main body -->
+    <div class="workspace">
+      <aside id="browser-drawer" class="drawer">
+        <!-- Top 3-Tab Segmented Switcher -->
+        <div class="drawer-tabs" role="tablist">
+          <button id="tab-drawer-tree" class="drawer-tab active" type="button" role="tab" aria-selected="true" data-drawer-tab="tree">
+            <span data-i18n="drawerTabTree">Files</span>
+          </button>
+          <button id="tab-drawer-conv" class="drawer-tab" type="button" role="tab" aria-selected="false" data-drawer-tab="conv">
+            <span data-i18n="drawerTabConv">Chat</span>
+            <span id="conv-doc-count" class="drawer-tab-count hidden">0</span>
+          </button>
+          <button id="tab-drawer-recent" class="drawer-tab" type="button" role="tab" aria-selected="false" data-drawer-tab="recent">
+            <span data-i18n="drawerTabRecent">Recent</span>
+            <span id="recent-count" class="drawer-tab-count hidden">0</span>
+          </button>
+        </div>
+
+        <!-- Unified Smart Filter / Paste Path Input -->
+        <form id="path-form" class="drawer-search-bar">
+          <svg class="drawer-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="path-input" type="text" data-i18n-placeholder="drawerSearchPlaceholder" placeholder="Filter files, or paste path + Enter..." autocomplete="off" spellcheck="false" />
+          <button id="btn-search-clear" class="drawer-search-clear hidden" type="button" data-i18n-title="clearSearchTitle" aria-label="Clear">×</button>
+        </form>
+
+        <!-- Pane 1: Hierarchical File Tree -->
+        <section id="drawer-pane-tree" class="drawer-pane" role="tabpanel">
+          <div class="tree-nav-bar">
+            <div class="places-wrap">
+              <button id="btn-places-menu" class="places-trigger" type="button" data-i18n-title="placesMenuTitle" aria-haspopup="true" aria-expanded="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span class="places-caret">▾</span>
+              </button>
+              <div id="places-menu" class="places-popover hidden" role="menu"></div>
+            </div>
+            <div id="tree-breadcrumbs" class="tree-breadcrumbs" role="navigation"></div>
+            <button id="btn-pin-dir" class="tree-nav-icon" type="button" data-i18n-title="pinDirTitle" aria-label="Star folder">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+          <div id="dir-list" class="tree-scroll-list"></div>
+        </section>
+
+        <!-- Pane 2: Current Chat Documents (Pure, zero history dropdown clutter) -->
+        <section id="drawer-pane-conv" class="drawer-pane hidden" role="tabpanel">
+          <div class="drawer-pane-bar recent-bar">
+            <span id="conv-title-label" class="pane-bar-label" data-i18n="convHeaderLabel">Current chat</span>
+            <button id="btn-refresh-conv" class="tree-nav-icon" type="button" data-i18n-title="refreshConvTitle" aria-label="Refresh">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+          <div id="conv-doc-list" class="tree-scroll-list"></div>
+        </section>
+
+        <!-- Pane 3: Recent Documents -->
+        <section id="drawer-pane-recent" class="drawer-pane hidden" role="tabpanel">
+          <div class="drawer-pane-bar recent-bar">
+            <span class="pane-bar-label" data-i18n="recentHeaderLabel">Recently opened</span>
+            <button id="btn-clear-recent" class="link-btn" type="button" data-i18n="clearRecent">Clear</button>
+          </div>
+          <div id="recent-list" class="tree-scroll-list"></div>
+        </section>
+      </aside>
+
+      <main id="stage" class="stage">
+        <!-- Minimalist Empty / Welcome State -->
+        <div id="empty-state" class="empty-state">
+          <div id="drop-zone" class="drop-zone">
+            <div class="drop-icons">
+              <span class="big-badge pdf">PDF</span>
+              <span class="big-badge markdown">MD</span>
+              <span class="big-badge word">W</span>
+              <span class="big-badge excel">X</span>
+              <span class="big-badge ppt">P</span>
+            </div>
+            <h2 data-i18n="emptyTitle">Read Papers & Manuscripts Side-by-Side</h2>
+            <p class="empty-sub" data-i18n="emptySub"></p>
+            <p class="empty-tip" data-i18n="emptyTip"></p>
+            <div class="empty-actions">
+              <button id="btn-empty-sample" class="primary-btn" data-i18n="emptySampleBtn">Try Sample Paper (3s)</button>
+            </div>
+            <p class="empty-hint" data-i18n="emptyDragHint"></p>
+          </div>
+        </div>
+
+        <div id="loading-state" class="status-overlay hidden">
+          <div class="spinner"></div>
+          <div id="loading-text" class="status-text" data-i18n="loadingDoc">Loading document...</div>
+        </div>
+
+        <div id="error-state" class="error-box hidden">
+          <div class="error-title" data-i18n="errorTitle">Unable to Preview Document</div>
+          <div id="error-message" class="error-message"></div>
+          <button id="btn-error-dismiss" class="secondary-btn" data-i18n="errorDismiss">Back</button>
+        </div>
+
+        <!-- PDF container -->
+        <div id="pdf-view" class="viewer-panel pdf-panel hidden">
+          <div id="pdf-pages-host" class="pdf-pages-host" data-pdf-theme="light"></div>
+        </div>
+
+        <!-- Markdown container -->
+        <div id="md-view" class="viewer-panel md-panel hidden">
+          <article id="md-preview-host" class="md-prose"></article>
+          <pre id="md-raw-host" class="md-raw hidden"></pre>
+        </div>
+
+        <!-- Word container -->
+        <div id="word-view" class="viewer-panel hidden">
+          <div id="word-layout-host" class="word-layout-host"></div>
+          <article id="word-reader-host" class="word-reader-host hidden"></article>
+        </div>
+
+        <!-- Excel container -->
+        <div id="excel-view" class="viewer-panel excel-panel hidden">
+          <div id="excel-formula-bar" class="excel-formula-bar hidden">
+            <span id="excel-cell-ref" class="formula-ref">A1</span>
+            <span class="formula-fx">fx</span>
+            <span id="excel-cell-val" class="formula-val"></span>
+            <button id="btn-quote-cell" class="sibling-act-btn" type="button" data-i18n="cellQuote">Quote</button>
+            <button id="btn-copy-cell" class="sibling-act-btn" type="button" data-i18n="cellCopy">Copy</button>
+          </div>
+          <div id="excel-grid-wrap" class="excel-grid-wrap"></div>
+          <div id="excel-more-bar" class="excel-more-bar hidden">
+            <span id="excel-more-info"></span>
+            <button id="btn-excel-more" class="secondary-btn sm" data-i18n="excelLoadMore">Load more rows</button>
+          </div>
+          <div id="excel-tabs" class="excel-tabs"></div>
+        </div>
+
+        <!-- PPT container -->
+        <div id="ppt-view" class="viewer-panel ppt-panel hidden">
+          <div id="ppt-stage-host" class="ppt-stage-host"></div>
+          <aside id="ppt-notes-panel" class="ppt-notes-panel hidden">
+            <div class="ppt-notes-header">
+              <span id="ppt-notes-title" data-i18n="pptNotesTitle">Speaker Notes</span>
+              <button id="btn-ppt-notes-close" class="link-btn" type="button" data-i18n="pptNotesHide">Hide</button>
+            </div>
+            <div id="ppt-notes-body" class="ppt-notes-body"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- Global drag overlay -->
+    <div id="drag-overlay" class="drag-overlay hidden">
+      <div class="drag-card" data-i18n="dragOverlay">Drop to open file in CitePane</div>
+    </div>
+
+    <!-- Focused selection quote popover -->
+    <div id="selection-popover" class="selection-popover hidden" role="toolbar">
+      <button id="btn-pop-quote" class="pop-btn primary" type="button" data-i18n="popQuoteToPrompt" data-i18n-title="popQuoteToPromptTitle">Quote to Prompt</button>
+      <button id="btn-pop-send" class="pop-btn primary hidden" type="button" data-i18n="popSendToChat" data-i18n-title="popSendToChatTitle">Ask AI Now</button>
+      <button id="btn-pop-copy" class="pop-btn" type="button" data-i18n="popCopyQuote" data-i18n-title="popCopyQuoteTitle">Copy Citation</button>
+    </div>
+
+    <!-- Tasteful Pro Info Modal -->
+    <div id="pro-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-row">
+            <span class="pro-pill-tag">PRO</span>
+            <h3 id="pro-modal-title" data-i18n="proModalTitle">CitePane Pro</h3>
+          </div>
+          <button id="btn-pro-modal-x" class="icon-btn xs" type="button">×</button>
+        </div>
+        <p id="pro-modal-sub" class="modal-sub" data-i18n="proModalSubtitle"></p>
+        <ul id="pro-feature-list" class="pro-feature-list"></ul>
+        <div class="modal-actions">
+          <button id="btn-pro-modal-cta" class="primary-btn" type="button" data-i18n="proModalCta">View CitePane Pro</button>
+          <button id="btn-pro-modal-close" class="secondary-btn" type="button" data-i18n="proModalClose">Continue with Free</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script>/*__INLINE_JS__*/</script>
+</body>
+</html>

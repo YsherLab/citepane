@@ -1,0 +1,51 @@
+{
+  "name": "citepane",
+  "version": "1.1.0",
+  "description": "AI Side-Pane Academic Reader & Context Quoter (MCP App / SEP-1865): read PDF papers, Markdown (with LaTeX math), Word (with OMML equations), Excel, and PowerPoint side-by-side and quote passages directly into your AI prompt.",
+  "license": "MIT",
+  "author": "YsherLab",
+  "keywords": [
+    "mcp",
+    "mcp-app",
+    "antigravity",
+    "academic",
+    "pdf-reader",
+    "citation",
+    "research",
+    "office-viewer",
+    "markdown",
+    "ai-workflow"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YsherLab/citepane.git"
+  },
+  "homepage": "https://github.com/YsherLab/citepane",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "package": "node scripts/build-ui.mjs --zip",
+    "check": "node --check server/index.mjs && node scripts/build-ui.mjs",
+    "start": "node dist/server.mjs",
+    "gen:sample": "node scripts/generate-sample-pdf.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.0",
+    "xlsx": "^0.18.5",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "docx-preview": "^0.4.1",
+    "esbuild": "^0.25.0",
+    "katex": "^0.16.22",
+    "marked": "^15.0.7",
+    "pdfjs-dist": "^4.10.38",
+    "pptx-preview": "^1.0.7"
+  }
+}

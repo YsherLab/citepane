@@ -1,0 +1,21 @@
+{
+  "name": "citepane",
+  "displayName": "CitePane",
+  "version": "1.1.0",
+  "description": "AI Side-Pane Academic Reader & Context Quoter: read PDF papers (with offline CJK CMaps, cross-page search & eye-care themes), Markdown (with LaTeX math), Word (OMML equations), Excel, and PowerPoint in the side pane and quote exact passages into your AI prompt.",
+  "author": {
+    "name": "YsherLab",
+    "url": "https://github.com/YsherLab"
+  },
+  "homepage": "https://github.com/YsherLab/citepane",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YsherLab/citepane"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open CitePane in the side pane to read a local PDF paper or manuscript",
+    "在侧边栏打开 CitePane 精读本地 PDF 论文或 Word 稿件",
+    "Preview a research paper or Markdown notes in CitePane and let me quote passages to ask questions"
+  ]
+}

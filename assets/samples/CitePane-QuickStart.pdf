@@ -1,0 +1,144 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Outlines 10 0 R /PageMode /UseOutlines >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2839 >>
+stream
+0.31 0.27 0.90 rg 54 756 487 4 re f
+0 0 0 rg
+BT /F2 17 Tf 54 728 Td (CitePane: Precision Side-Pane Context Quoting for AI Research) Tj ET
+BT /F1 10 Tf 54 709 Td (QuickStart Sample Paper  |  MCP Apps \(SEP-1865\)  |  Try selecting any sentence below & press Alt+Q) Tj ET
+0.85 0.87 0.92 RG 0.8 w 54 698 m 541 698 l S
+0.22 0.25 0.32 rg
+BT /F2 13 Tf 54 672 Td (1. Abstract) Tj ET
+0.10 0.12 0.16 rg
+BT /F1 10.5 Tf 54 650 Td (Modern scientific reading increasingly pairs dense PDF papers with Large Language Models \(LLMs\).) Tj ET
+BT /F1 10.5 Tf 54 634 Td (However, copying passages across windows strips away page numbers, section hierarchy, and exact) Tj ET
+BT /F1 10.5 Tf 54 618 Td (provenance, often introducing garbled hyphenation and encouraging citation hallucination.) Tj ET
+BT /F1 10.5 Tf 54 598 Td (CitePane solves this by embedding a 100% offline academic reader directly inside the AI side pane.) Tj ET
+BT /F1 10.5 Tf 54 582 Td (Drag-select any passage here and click "Quote to Prompt" \(or press Alt+Q\) to inject a structured) Tj ET
+BT /F1 10.5 Tf 54 566 Td (citation pill with automatic file path, page number, and section attribution into your next prompt.) Tj ET
+0.94 0.95 1.00 rg 54 494 487 54 re f
+0.31 0.27 0.90 RG 1 w 54 494 487 54 re S
+0.19 0.17 0.60 rg
+BT /F2 10.5 Tf 68 530 Td (Try It Now \(3-Second Test\):) Tj ET
+0.15 0.18 0.25 rg
+BT /F1 10 Tf 68 513 Td (1\) Drag across the Abstract paragraph above   2\) Click "Quote to Prompt" or press Alt+Q) Tj ET
+BT /F1 10 Tf 68 499 Td (3\) Ask your AI assistant: "Summarize the core problem stated in this quoted passage.") Tj ET
+0.22 0.25 0.32 rg
+BT /F2 13 Tf 54 458 Td (2. Methodology & Provenance Preservation) Tj ET
+0.10 0.12 0.16 rg
+BT /F1 10.5 Tf 54 436 Td (Unlike generic clipboard paste, CitePane attaches structured provenance metadata to every excerpt.) Tj ET
+BT /F1 10.5 Tf 54 420 Td (For academic PDFs, end-of-line hyphenation \(e.g., trans-former -> transformer\) is normalized while) Tj ET
+BT /F1 10.5 Tf 54 404 Td (preserving paragraph boundaries and linking each quote to its nearest PDF bookmark heading.) Tj ET
+BT /F1 10.5 Tf 54 384 Td (Our context grounding score G\(q, d\) measures attribution fidelity across long-context queries:) Tj ET
+0.97 0.97 0.98 rg 90 342 415 30 re f
+0.80 0.83 0.88 RG 0.6 w 90 342 415 30 re S
+0.10 0.12 0.16 rg
+BT /F3 11 Tf 124 353 Td (G\(q, d\) = \(1 / |Q|\) * sum_{i=1..|Q|} I[page\(q_i\) == ref_page\(d_i\)]) Tj ET
+BT /F1 10.5 Tf 54 316 Td (where Q denotes the set of user-selected passages and ref_page\(d_i\) is the ground-truth page index.) Tj ET
+BT /F1 10.5 Tf 54 300 Td (By anchoring every prompt with exact page and heading tags, models avoid drifting across sections.) Tj ET
+0.45 0.50 0.58 rg
+BT /F1 9 Tf 54 48 Td (CitePane QuickStart Sample Paper  -  Page 1 of 2  \(Try Ctrl+F to search "Grounding" across pages\)) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2200 >>
+stream
+0.31 0.27 0.90 rg 54 756 487 4 re f
+0.22 0.25 0.32 rg
+BT /F2 13 Tf 54 724 Td (3. Experimental Results & Workflow Comparison) Tj ET
+0.10 0.12 0.16 rg
+BT /F1 10.5 Tf 54 702 Td (Table 1 summarizes a representative reading benchmark across 20 multi-page research papers.) Tj ET
+BT /F1 10.5 Tf 54 686 Td (Notice that CitePane achieves 100% offline privacy with sub-second passage-to-prompt turnaround.) Tj ET
+0.93 0.94 0.97 rg 54 646 487 22 re f
+0.75 0.78 0.85 RG 0.7 w 54 574 487 94 re S
+54 646 m 541 646 l S
+54 622 m 541 622 l S
+54 598 m 541 598 l S
+0.10 0.12 0.16 rg
+BT /F2 10 Tf 64 653 Td (Workflow Method) Tj ET
+BT /F2 10 Tf 245 653 Td (Quote Time) Tj ET
+BT /F2 10 Tf 345 653 Td (Page Provenance) Tj ET
+BT /F2 10 Tf 455 653 Td (Offline Local) Tj ET
+BT /F1 10 Tf 64 630 Td (Manual Copy + Window Switch) Tj ET
+BT /F1 10 Tf 245 630 Td (14.2 sec) Tj ET
+BT /F1 10 Tf 345 630 Td (Manual / Error-prone) Tj ET
+BT /F1 10 Tf 455 630 Td (Yes) Tj ET
+BT /F1 10 Tf 64 606 Td (Cloud PDF Chat Upload) Tj ET
+BT /F1 10 Tf 245 606 Td (8.5 sec) Tj ET
+BT /F1 10 Tf 345 606 Td (Approximate) Tj ET
+BT /F1 10 Tf 455 606 Td (No \(Uploads\)) Tj ET
+0.19 0.17 0.60 rg
+BT /F2 10 Tf 64 582 Td (CitePane Side-Pane Quoter) Tj ET
+BT /F2 10 Tf 245 582 Td (1.1 sec) Tj ET
+BT /F2 10 Tf 345 582 Td (Exact Page + Section) Tj ET
+BT /F2 10 Tf 455 582 Td (100% Local) Tj ET
+0.22 0.25 0.32 rg
+BT /F2 13 Tf 54 534 Td (4. Key Features to Test in CitePane v1.1) Tj ET
+0.10 0.12 0.16 rg
+BT /F1 10.5 Tf 54 512 Td (- Cross-Page Search \(Ctrl+F\): Search "Grounding" or "Table 1" across every page instantly.) Tj ET
+BT /F1 10.5 Tf 54 494 Td (- Eye-Care Reading Themes: Click the Sun/Sepia/Moon button in the PDF bar for night reading.) Tj ET
+BT /F1 10.5 Tf 54 476 Td (- Outline Navigation: Use the Outline dropdown above to jump directly to Section 1, 2, 3, or 4.) Tj ET
+BT /F1 10.5 Tf 54 458 Td (- Multi-Format Support: Open PDF, Markdown \(with LaTeX math\), Word \(OMML\), Excel, and PPT.) Tj ET
+BT /F1 10.5 Tf 54 434 Td (Tip: Try switching UI language \(EN / Chinese\) inside the "..." menu in the top-right corner.) Tj ET
+0.45 0.50 0.58 rg
+BT /F1 9 Tf 54 48 Td (CitePane QuickStart Sample Paper  -  Page 2 of 2  |  MIT Open-Core Edition) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Outlines /First 11 0 R /Last 14 0 R /Count 4 >>
+endobj
+11 0 obj
+<< /Title (1. Abstract) /Parent 10 0 R /Next 12 0 R /Dest [6 0 R /XYZ 0 690 0] >>
+endobj
+12 0 obj
+<< /Title (2. Methodology & Provenance) /Parent 10 0 R /Prev 11 0 R /Next 13 0 R /Dest [6 0 R /XYZ 0 475 0] >>
+endobj
+13 0 obj
+<< /Title (3. Experimental Results) /Parent 10 0 R /Prev 12 0 R /Next 14 0 R /Dest [8 0 R /XYZ 0 740 0] >>
+endobj
+14 0 obj
+<< /Title (4. Key Features to Test) /Parent 10 0 R /Prev 13 0 R /Dest [8 0 R /XYZ 0 550 0] >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000098 00000 n 
+0000000161 00000 n 
+0000000231 00000 n 
+0000000306 00000 n 
+0000000374 00000 n 
+0000000520 00000 n 
+0000003410 00000 n 
+0000003556 00000 n 
+0000005807 00000 n 
+0000005881 00000 n 
+0000005979 00000 n 
+0000006106 00000 n 
+0000006229 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+6339
+%%EOF
