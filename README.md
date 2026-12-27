@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/YsherLab/citepane"><img src="https://glama.ai/mcp/servers/YsherLab/citepane/badges/score.svg" alt="CitePane MCP server on Glama" /></a>
+</p>
+
+<p align="center">
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="#features">Features</a> ·
   <a href="#quick-install">Quick Install</a> ·
@@ -136,6 +140,15 @@ If you do heavy literature reviews, multi-paper synthesis, or thesis/grant writi
 | **Zotero Citation & BibTeX Sync** + **Persistent Highlights & Obsidian Export** + **Academic Prompt Templates** *(included free for all v1.x Pro buyers)* | — | 🔜 **v1.2 Roadmap** |
 
 > **Early-Bird One-Time Buyout** (includes all v1.x updates) — check **[YsherLab Storefront](https://mbd.pub/o/YsherLab)** or open **CitePane Pro** inside the app to start your 7-day offline free trial!
+
+---
+
+## Inspect & Try on Glama
+
+CitePane is listed on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/YsherLab/citepane), where you can:
+
+- browse CitePane's MCP tools, UI resources, and quality score;
+- inspect and test the server using [MCP Inspector](https://glama.ai/mcp/inspector) before installing locally.
 
 ---
 

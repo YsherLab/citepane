@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/YsherLab/citepane"><img src="https://glama.ai/mcp/servers/YsherLab/citepane/badges/score.svg" alt="CitePane MCP server on Glama" /></a>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> ·
   <a href="#核心能力">核心能力</a> ·
   <a href="#一键安装">一键安装</a> ·
